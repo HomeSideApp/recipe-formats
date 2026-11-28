@@ -1,0 +1,45 @@
+{
+    "name": "homeside/cooklang",
+    "description": "Cooklang parsing and serialization for recipes: ingredients, cookware, timers and recipe references, as ordered segments with offsets.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "cooklang",
+        "recipes",
+        "parser",
+        "ingredients"
+    ],
+    "authors": [
+        {
+            "name": "HomeSide"
+        }
+    ],
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "HomeSide\\Cooklang\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HomeSide\\Cooklang\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "lint": "pint --test"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
