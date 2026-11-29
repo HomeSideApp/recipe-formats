@@ -1,12 +1,12 @@
 <?php
 
-namespace HomeSide\Cooklang;
+namespace HomeSide\RecipeFormats\Cooklang;
 
 /**
  * @phpstan-type Segment array{type: 'ingredient'|'cookware'|'timer'|'recipe', content: string, raw: string, start: int, end: int, quantity: ?float, unit: ?string, preparation: ?string, duration_raw: ?string, duration_seconds: ?int}
  * @phpstan-type PregMatch array<int, array{0: string|null, 1: int}>
  */
-class CooklangParser
+class Parser
 {
     private const REFERENCE_PATTERN = '/@((?:\.\.?\/)+[^@#~{}\n]+)\{([^}]*)\}|@((?:[^@#~{}\n]|\.?\/)+)\{([^}]*)\}(\([^)]*\))?|#([^@#~{\n]+)\{([^}]*)\}|~([^@#~{\n]*)\{([^}]*)\}|@([\p{L}][\p{L}\p{N}\-]*)|#([\p{L}\p{N}][\p{L}\p{N}\-]*)/u';
 

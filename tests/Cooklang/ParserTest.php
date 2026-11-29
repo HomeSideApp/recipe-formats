@@ -1,15 +1,15 @@
 <?php
 
-namespace HomeSide\Cooklang\Tests;
+namespace HomeSide\RecipeFormats\Tests\Cooklang;
 
-use HomeSide\Cooklang\CooklangParser;
+use HomeSide\RecipeFormats\Cooklang\Parser;
 use PHPUnit\Framework\TestCase;
 
-class CooklangParserTest extends TestCase
+class ParserTest extends TestCase
 {
     public function test_it_parses_ordered_segments_from_a_single_source(): void
     {
-        $parser = new CooklangParser;
+        $parser = new Parser;
         $text = 'Calentar @aceite{2%cucharadas} en la #sartén durante ~precalentar{5 minutos}.';
 
         $segments = $parser->parseSegments($text);
@@ -27,7 +27,7 @@ class CooklangParserTest extends TestCase
 
     public function test_derived_parsers_use_the_shared_segments(): void
     {
-        $parser = new CooklangParser;
+        $parser = new Parser;
         $text = 'Mezclar @azúcar moreno{1/2%taza} en #bol grande{} durante ~reposo{1%hora}.';
 
         $this->assertSame('azúcar moreno', $parser->parseIngredients($text)[0]['name']);
@@ -38,7 +38,7 @@ class CooklangParserTest extends TestCase
 
     public function test_it_distinguishes_recipe_references_from_ingredients(): void
     {
-        $parser = new CooklangParser;
+        $parser = new Parser;
         $text = 'Servir con @./Sauces/Salsa Verde{} y @pan{2%rebanadas}.';
 
         $segments = $parser->parseSegments($text);

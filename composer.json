@@ -1,13 +1,14 @@
 {
-    "name": "homeside/cooklang",
-    "description": "Cooklang parsing and serialization for recipes: ingredients, cookware, timers and recipe references, as ordered segments with offsets.",
+    "name": "homeside/recipe-formats",
+    "description": "Recipe formats as one canonical shape: parse Cooklang and JSON-LD, normalize durations and free-text ingredients, with no I/O.",
     "type": "library",
     "license": "MIT",
     "keywords": [
-        "cooklang",
         "recipes",
+        "cooklang",
+        "json-ld",
         "parser",
-        "ingredients"
+        "import"
     ],
     "authors": [
         {
@@ -24,12 +25,12 @@
     },
     "autoload": {
         "psr-4": {
-            "HomeSide\\Cooklang\\": "src/"
+            "HomeSide\\RecipeFormats\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "HomeSide\\Cooklang\\Tests\\": "tests/"
+            "HomeSide\\RecipeFormats\\Tests\\": "tests/"
         }
     },
     "scripts": {
