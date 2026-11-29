@@ -13,7 +13,7 @@ namespace HomeSide\RecipeFormats;
  * matches. Those are decisions of the app that owns the recipe.
  *
  * @phpstan-type IngredientShape array{name?: string, quantity?: float|int|string|null, quantity_text?: string|null, unit?: string|null, preparation?: string|null, optional?: bool}
- * @phpstan-type StepShape array{description?: string, section?: string|null}
+ * @phpstan-type StepShape array{description?: string, section?: string|null, timers?: array<int, TimerShape>}
  * @phpstan-type CookwareShape array{name?: string, quantity?: float|int|string|null, unit?: string|null}
  * @phpstan-type TimerShape array{name?: string|null, seconds?: float|int|string|null}
  * @phpstan-type DraftShape array{
@@ -74,6 +74,7 @@ final readonly class RecipeDraft
         public array $steps = [],
         public array $cookware = [],
         public array $timers = [],
+        public ?string $notes = null,
         public array $warnings = [],
     ) {}
 
@@ -100,9 +101,18 @@ final readonly class RecipeDraft
 
         $steps = [];
         foreach ($data['steps'] ?? [] as $step) {
+            $stepTimers = [];
+            foreach ($step['timers'] ?? [] as $timer) {
+                $stepTimers[] = new Timer(
+                    name: self::stringOrNull($timer['name'] ?? null),
+                    seconds: self::intOrNull($timer['seconds'] ?? null),
+                );
+            }
+
             $steps[] = new Step(
                 description: (string) ($step['description'] ?? ''),
                 section: self::stringOrNull($step['section'] ?? null),
+                timers: $stepTimers,
             );
         }
 
@@ -148,6 +158,7 @@ final readonly class RecipeDraft
             steps: $steps,
             cookware: $cookware,
             timers: $timers,
+            notes: self::stringOrNull($data['notes'] ?? null),
             warnings: array_values(array_map(strval(...), $data['warnings'] ?? [])),
         );
     }
@@ -182,6 +193,7 @@ final readonly class RecipeDraft
             'steps' => array_map(static fn (Step $s): array => $s->toArray(), $this->steps),
             'cookware' => array_map(static fn (Cookware $c): array => $c->toArray(), $this->cookware),
             'timers' => array_map(static fn (Timer $t): array => $t->toArray(), $this->timers),
+            'notes' => $this->notes,
             'warnings' => $this->warnings,
         ];
     }
