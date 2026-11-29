@@ -1,7 +1,7 @@
-# homeside/cooklang
+# homeside/recipe-formats
 
-Cooklang parsing and serialization for recipes, as plain PHP. No framework, no
-I/O, no dependencies: give it a step's text, get ordered segments back.
+Recipe formats as plain PHP. No framework, no I/O, no dependencies: give it a
+step's text or a page's JSON-LD, get the same canonical recipe back.
 
 ## Why a package
 
@@ -25,9 +25,9 @@ duplicate without touching the API contract: whoever renders, parses.
 ## Usage
 
 ```php
-use HomeSide\Cooklang\CooklangParser;
+use HomeSide\RecipeFormats\Cooklang\Parser;
 
-$parser = new CooklangParser;
+$parser = new Parser;
 
 // Ordered segments with byte offsets, so a caller can slice the original text.
 $segments = $parser->parseSegments('Calentar @aceite{2%cucharadas} en la #sartén durante ~precalentar{5 minutos}.');
@@ -53,7 +53,23 @@ minutes and hours in English and Spanish (`{5 minutos}`, `{1%hora}`, `{30s}`).
 
 ## Scope
 
-This package parses and serializes Cooklang. It does not fetch anything, store
+This package parses and serializes formats. It does not fetch anything, store
 anything, or know what a recipe model looks like: the app decides what to do
-with the segments. JSON-LD import lives outside on purpose — it needs HTTP,
-HTML traversal and name matching, a different dependency profile.
+with the result. Fetching (and its HTTP client), product matching against a
+household's catalog, and mapping to an app's own model stay in the app.
+
+## Install
+
+```bash
+composer require homeside/recipe-formats:dev-develop
+```
+
+Private repository, so composer needs the git URL:
+
+```json
+{
+    "repositories": [
+        { "type": "git", "url": "git@github.com:HomeSideApp/recipe-formats.git" }
+    ]
+}
+```
