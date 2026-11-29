@@ -12,7 +12,7 @@ namespace HomeSide\RecipeFormats;
  * and nothing else: no ids, no ownership, no storage paths, no product
  * matches. Those are decisions of the app that owns the recipe.
  *
- * @phpstan-type IngredientShape array{name?: string, quantity?: float|int|string|null, unit?: string|null, preparation?: string|null, optional?: bool}
+ * @phpstan-type IngredientShape array{name?: string, quantity?: float|int|string|null, quantity_text?: string|null, unit?: string|null, preparation?: string|null, optional?: bool}
  * @phpstan-type StepShape array{description?: string, section?: string|null}
  * @phpstan-type CookwareShape array{name?: string, quantity?: float|int|string|null, unit?: string|null}
  * @phpstan-type TimerShape array{name?: string|null, seconds?: float|int|string|null}
@@ -44,6 +44,7 @@ final readonly class RecipeDraft
 {
     /**
      * @param  list<string>  $tags
+     * @param  list<string>  $suitableForDiet
      * @param  list<string>  $sections
      * @param  list<Ingredient>  $ingredients
      * @param  list<Step>  $steps
@@ -67,6 +68,7 @@ final readonly class RecipeDraft
         public ?string $imageUrl = null,
         public ?string $collectionPath = null,
         public array $tags = [],
+        public array $suitableForDiet = [],
         public array $sections = [],
         public array $ingredients = [],
         public array $steps = [],
@@ -89,6 +91,7 @@ final readonly class RecipeDraft
             $ingredients[] = new Ingredient(
                 name: (string) ($ingredient['name'] ?? ''),
                 quantity: self::floatOrNull($ingredient['quantity'] ?? null),
+                quantityText: self::stringOrNull($ingredient['quantity_text'] ?? null),
                 unit: self::stringOrNull($ingredient['unit'] ?? null),
                 preparation: self::stringOrNull($ingredient['preparation'] ?? null),
                 optional: (bool) ($ingredient['optional'] ?? false),
@@ -136,6 +139,7 @@ final readonly class RecipeDraft
             imageUrl: self::stringOrNull($data['image_url'] ?? null),
             collectionPath: self::stringOrNull($data['collection_path'] ?? null),
             tags: array_values(array_map(strval(...), $data['tags'] ?? [])),
+            suitableForDiet: array_values(array_map(strval(...), $data['suitable_for_diet'] ?? [])),
             sections: array_values(array_filter(
                 array_map(self::stringOrNull(...), $data['sections'] ?? []),
                 static fn (?string $section): bool => $section !== null,
@@ -172,6 +176,7 @@ final readonly class RecipeDraft
             'image_url' => $this->imageUrl,
             'collection_path' => $this->collectionPath,
             'tags' => $this->tags,
+            'suitable_for_diet' => $this->suitableForDiet,
             'sections' => $this->sections,
             'ingredients' => array_map(static fn (Ingredient $i): array => $i->toArray(), $this->ingredients),
             'steps' => array_map(static fn (Step $s): array => $s->toArray(), $this->steps),
