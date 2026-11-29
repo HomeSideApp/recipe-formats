@@ -11,6 +11,49 @@ mobile app printed the markup raw because only two of the three had a parser.
 Sharing the PHP implementation between the backend and the app removes the
 duplicate without touching the API contract: whoever renders, parses.
 
+## The canonical recipe
+
+Every format returns the same `RecipeDraft`, so a caller maps a recipe once no
+matter where it came from. It carries what a format can know: name, servings,
+times, difficulty, tags, ingredients with quantity and unit, steps with their
+section, cookware and timers in seconds. No ids, no ownership, no storage
+paths, no product matches — those belong to the app that owns the recipe.
+
+```php
+use HomeSide\RecipeFormats\RecipeDraft;
+
+$draft = RecipeDraft::fromArray(['name' => 'Tortilla', 'servings' => '4', ...]);
+$draft->toArray();   // the same plain shape, typed
+```
+
+`fromArray()` tolerates loose parser output (`'4'` or `4`, missing keys, unknown
+keys) and `toArray()` emits the stable shape both formats agree on.
+
+## JSON-LD
+
+```php
+use HomeSide\RecipeFormats\JsonLd\Extractor;
+
+$recipes = (new Extractor)->extract($html);   // every Recipe object in the page
+$types   = (new Extractor)->findJsonLdTypes($html);
+```
+
+It reads HTML. It does not fetch it: the caller does the HTTP, decides what to
+trust, and keeps its own client. Requires `ext-dom`.
+
+## Normalizers
+
+```php
+use HomeSide\RecipeFormats\Support\DurationParser;
+use HomeSide\RecipeFormats\Support\IngredientTextParser;
+
+(new DurationParser)->parse('PT1H30M');    // 5400
+(new DurationParser)->parse('1 hora 30 minutos');   // 5400
+
+(new IngredientTextParser)->parse('200 g de arroz bomba');
+// quantity 200.0, unit 'g', name 'arroz bomba'
+```
+
 ## Vocabulary
 
 | Syntax | Meaning | Example |

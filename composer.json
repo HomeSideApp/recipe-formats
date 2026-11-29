@@ -16,6 +16,7 @@
         }
     ],
     "require": {
+        "ext-dom": "*",
         "php": "^8.3"
     },
     "require-dev": {
