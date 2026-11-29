@@ -88,7 +88,26 @@ class IngredientTextParser
             ];
         }
 
-        // Pattern 3: just text (no parseable quantity)
+        // Pattern 3: number + name, sin unidad ("2 cebollas grandes"). Es la
+        // forma más común en recetas de casa; sin esto el número queda adentro
+        // del nombre y el formulario no puede sumarlo.
+        $pattern3 = '/^(\d+(?:[\/\.]\d+)?)\s+(\p{L}.+)$/u';
+
+        if (preg_match($pattern3, $originalText, $matches)) {
+            [$name, $preparation] = $this->splitNameAndPreparation(trim($matches[2]));
+
+            return [
+                'original_text' => $originalText,
+                'quantity' => $this->parseQuantity($matches[1]),
+                'quantity_text' => null,
+                'unit' => null,
+                'name' => $name,
+                'preparation' => $preparation,
+                'notes' => null,
+            ];
+        }
+
+        // Pattern 4: just text (no parseable quantity)
         return [
             'original_text' => $originalText,
             'quantity' => null,
@@ -134,11 +153,20 @@ class IngredientTextParser
      */
     private function splitNameAndPreparation(string $text): array
     {
-        // Split on comma followed by common preparation keywords
-        $parts = preg_split('/,\s+(cortados?|picados?|troceados?|trozos?|en\s+cuartos|en\s+rodajas|en\s+aros|laminados?|enteros?|enteras?|entero|entera)/i', $text, 2);
+        // Split on a comma followed by a preparation keyword. The keyword
+        // itself is part of the preparation, and it comes in both genders: the
+        // list used to be masculine-only, so "picadas" stayed in the name.
+        $parts = preg_split(
+            '/,\s+(cortad[oa]s?|picad[oa]s?|trocead[oa]s?|trozos?|en\s+cuartos|en\s+rodajas|en\s+aros|laminad[oa]s?|enter[oa]s?|rallad[oa]s?|pelad[oa]s?)/i',
+            $text,
+            2,
+            PREG_SPLIT_DELIM_CAPTURE,
+        );
 
-        if ($parts !== false && count($parts) === 2) {
-            return [trim($parts[0]), trim($parts[1])];
+        if ($parts !== false && count($parts) >= 3) {
+            $preparation = trim(implode(' ', array_map('trim', array_slice($parts, 1))));
+
+            return [trim($parts[0]), $preparation !== '' ? $preparation : null];
         }
 
         return [trim($text), null];

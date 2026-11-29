@@ -51,42 +51,30 @@ class IngredientTextParserTest extends TestCase
 
         $this->assertSame(2.0, $parsed['quantity']);
         $this->assertSame('unidades', $parsed['unit']);
-        // El `preg_split` usa la palabra clave como separador y no la devuelve:
-        // la preparación queda sin el verbo ("finamente", no "picados finamente").
-        // Es lo que hace hoy; se fija tal cual para poder mover la clase.
         $this->assertSame('cebollas', $parsed['name']);
-        $this->assertSame('finamente', $parsed['preparation']);
+        $this->assertSame('picados finamente', $parsed['preparation']);
     }
 
-    /**
-     * La lista de preparaciones del split está en masculino (`picados?`,
-     * `cortados?`), así que "picadas" no corta nada y la preparación se queda
-     * dentro del nombre. Se fija el comportamiento actual: mover la clase no
-     * puede cambiar resultados, y el arreglo del género es una unidad aparte.
-     */
-    public function test_a_feminine_preparation_stays_inside_the_name_today(): void
+    public function test_a_feminine_preparation_is_split_off_too(): void
     {
         $parsed = $this->parse('2 unidades de cebollas, picadas finamente');
 
-        $this->assertSame('cebollas, picadas finamente', $parsed['name']);
-        $this->assertNull($parsed['preparation']);
+        $this->assertSame('cebollas', $parsed['name']);
+        $this->assertSame('picadas finamente', $parsed['preparation']);
     }
 
     /**
-     * La clase se documenta con "2 cebollas grandes, finamente picadas →
-     * quantity: 2, unit: null", pero el código sólo reconoce la cantidad cuando
-     * hay una unidad conocida: sin unidad, la línea entera queda como texto.
-     * Se fija lo que hace, no lo que promete, porque mover la clase a un paquete
-     * no puede cambiar resultados de importación. La diferencia queda anotada
-     * como deuda aparte.
+     * "2 cebollas" es una cantidad sin unidad, y es la forma más común en las
+     * recetas de casa. Antes la línea entera quedaba como texto libre y el
+     * formulario mostraba el número dentro del nombre del ingrediente.
      */
-    public function test_a_count_without_a_known_unit_stays_as_free_text(): void
+    public function test_a_count_without_a_known_unit_is_still_a_quantity(): void
     {
-        $parsed = $this->parse('2 cebollas grandes, finamente picadas');
+        $parsed = $this->parse('2 cebollas grandes');
 
-        $this->assertNull($parsed['quantity']);
+        $this->assertSame(2.0, $parsed['quantity']);
         $this->assertNull($parsed['unit']);
-        $this->assertSame('2 cebollas grandes, finamente picadas', $parsed['quantity_text']);
+        $this->assertSame('cebollas grandes', $parsed['name']);
     }
 
     public function test_a_line_without_a_parseable_amount_keeps_the_whole_text(): void
