@@ -15,9 +15,9 @@ use HomeSide\RecipeFormats\Support\IngredientTextParser;
  *
  * Publishers disagree about everything: instructions arrive as one string, as a
  * list of strings, as HowToStep objects or nested inside HowToSection, and the
- * yield can be a number or "para 4 personas". This normalises all of it and
- * reports what it could not read as warning *codes*; the words shown to a user
- * belong to the app, which also has the raw value to quote.
+ * yield can be a number or a phrase. This normalises all of it and reports
+ * what it could not read as warning *codes*; the words shown to a user belong
+ * to the app, which also has the raw value to quote.
  */
 final class RecipeExtractor
 {
@@ -71,9 +71,9 @@ final class RecipeExtractor
     }
 
     /**
-     * `recipeYield` is a number ("4"), a phrase ("4 porciones") or a list of
+     * `recipeYield` is a number ("4"), a phrase ("4 servings") or a list of
      * both. The number is what the form needs; the phrase is kept verbatim so
-     * "una bandeja grande" does not become a serving count.
+     * "one large tray" does not become a serving count.
      *
      * @return array{?int, ?string}
      */
@@ -285,8 +285,8 @@ final class RecipeExtractor
     }
 
     /**
-     * "GlutenFreeDiet" o una lista de dietas: se conserva tal cual, el app
-     * decide si las muestra o las traduce.
+     * "GlutenFreeDiet" or a list of diets: carried through as it arrives, and
+     * the app decides whether to show it or translate it.
      *
      * @return list<string>
      */

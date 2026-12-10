@@ -6,11 +6,10 @@ use HomeSide\RecipeFormats\Support\IngredientTextParser;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Esta clase traduce una línea de ingrediente escrita a mano ("200 g de arroz
- * bomba") a las tres piezas que el importador guarda. Hasta ahora sólo se
- * ejercitaba de refilón desde el test del importador de Cooklang, así que sus
- * propias reglas no estaban fijadas en ningún lado: se fijan acá antes de
- * moverla a un paquete.
+ * This class turns a hand-written ingredient line ("200 g de arroz bomba")
+ * into the three pieces the importer stores. Until now it was only exercised in
+ * passing from the Cooklang importer test, so its own rules were not pinned
+ * anywhere: they are pinned here before moving it into a package.
  */
 class IngredientTextParserTest extends TestCase
 {
@@ -64,9 +63,9 @@ class IngredientTextParserTest extends TestCase
     }
 
     /**
-     * "2 cebollas" es una cantidad sin unidad, y es la forma más común en las
-     * recetas de casa. Antes la línea entera quedaba como texto libre y el
-     * formulario mostraba el número dentro del nombre del ingrediente.
+     * "2 cebollas" is a count without a unit, and it is the most common shape in
+     * home recipes. Before, the whole line stayed as free text and the form
+     * showed the number inside the ingredient name.
      */
     public function test_a_count_without_a_known_unit_is_still_a_quantity(): void
     {

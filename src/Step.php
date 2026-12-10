@@ -6,7 +6,7 @@ namespace HomeSide\RecipeFormats;
 
 /**
  * One step of a recipe, in the format's own wording. `section` is the heading
- * it belongs to when the format groups steps ("Para la salsa"), and `timers`
+ * it belongs to when the format groups steps ("For the sauce"), and `timers`
  * are the times that step asks the cook to watch, because a timer belongs to
  * the step that mentions it, not to the recipe.
  */

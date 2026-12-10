@@ -10,7 +10,7 @@ namespace HomeSide\RecipeFormats;
  *
  * `quantity` is null when the source says "a handful" or "to taste"; in that
  * case `quantityText` keeps the wording the author used, because losing it
- * turns "una pizca de sal" into an amount nobody wrote.
+ * turns "a pinch of salt" into an amount nobody wrote.
  */
 final readonly class Ingredient
 {

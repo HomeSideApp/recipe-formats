@@ -201,7 +201,7 @@ final readonly class RecipeDraft
     /**
      * Parsers deal in strings: a quantity can arrive as `200`, `"200"` or
      * `"1/2"` already resolved. Anything unreadable is no quantity at all,
-     * which is a legitimate state for an ingredient ("sal a gusto").
+     * which is a legitimate state for an ingredient ("salt to taste").
      */
     public static function floatOrNull(mixed $value): ?float
     {

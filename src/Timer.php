@@ -6,7 +6,7 @@ namespace HomeSide\RecipeFormats;
 
 /**
  * A time the cook has to watch, already in seconds: the format's syntax (an
- * ISO 8601 duration, a Cooklang `~name{5%minutos}`) is its own business.
+ * ISO 8601 duration, a Cooklang `~name{5%minutes}`) is its own business.
  */
 final readonly class Timer
 {

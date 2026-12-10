@@ -88,9 +88,9 @@ class IngredientTextParser
             ];
         }
 
-        // Pattern 3: number + name, sin unidad ("2 cebollas grandes"). Es la
-        // forma más común en recetas de casa; sin esto el número queda adentro
-        // del nombre y el formulario no puede sumarlo.
+        // Pattern 3: number + name, no unit ("2 cebollas grandes"). This is
+        // the most common shape in home recipes; without it the number stays
+        // inside the name and the form cannot add it up.
         $pattern3 = '/^(\d+(?:[\/\.]\d+)?)\s+(\p{L}.+)$/u';
 
         if (preg_match($pattern3, $originalText, $matches)) {

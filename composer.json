@@ -15,6 +15,10 @@
             "name": "HomeSide"
         }
     ],
+    "support": {
+        "issues": "https://github.com/HomeSideApp/recipe-formats/issues",
+        "source": "https://github.com/HomeSideApp/recipe-formats"
+    },
     "require": {
         "ext-dom": "*",
         "php": "^8.3"

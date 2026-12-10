@@ -216,8 +216,9 @@ final class Extractor
 
             if (preg_match('/^={1,2}\s+(.+?)\s*$/', $trimmed, $matches) === 1) {
                 $flush();
-                // `== Masa ==` cierra con iguales y la expresión los deja dentro
-                // del nombre: la sección se llamaría "Masa ==". Se limpian.
+                // `== Dough ==` closes with equals signs and the expression
+                // leaves them inside the name: the section would be called
+                // "Dough ==". They are trimmed off.
                 $tokens[] = ['type' => 'section', 'content' => rtrim(trim($matches[1]), '= '), 'timers' => []];
 
                 continue;
