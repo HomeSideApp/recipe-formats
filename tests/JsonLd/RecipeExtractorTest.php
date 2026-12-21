@@ -140,4 +140,33 @@ final class RecipeExtractorTest extends TestCase
         $this->assertSame([], $draft->ingredients);
         $this->assertNull($draft->imageUrl);
     }
+
+    public function test_steps_keep_one_or_more_images_from_image_and_image_object(): void
+    {
+        $draft = (new RecipeExtractor)->extract([
+            'name' => 'Photos',
+            'recipeInstructions' => [
+                ['@type' => 'HowToStep', 'text' => 'One photo', 'image' => 'https://example.test/step-1.jpg'],
+                [
+                    '@type' => 'HowToStep',
+                    'text' => 'Two photos',
+                    'image' => [
+                        'https://example.test/step-2a.jpg',
+                        ['@type' => 'ImageObject', 'url' => 'https://example.test/step-2b.jpg'],
+                    ],
+                    'imageObject' => ['@type' => 'ImageObject', 'contentUrl' => 'https://example.test/step-2c.jpg'],
+                ],
+                ['@type' => 'HowToStep', 'text' => 'No photos'],
+            ],
+        ]);
+
+        $this->assertSame(['https://example.test/step-1.jpg'], $draft->steps[0]->images);
+        $this->assertSame([
+            'https://example.test/step-2a.jpg',
+            'https://example.test/step-2b.jpg',
+            'https://example.test/step-2c.jpg',
+        ], $draft->steps[1]->images);
+        $this->assertSame([], $draft->steps[2]->images);
+        $this->assertSame(['https://example.test/step-2a.jpg', 'https://example.test/step-2b.jpg', 'https://example.test/step-2c.jpg'], $draft->steps[1]->toArray()['images']);
+    }
 }

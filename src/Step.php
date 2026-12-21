@@ -14,20 +14,23 @@ final readonly class Step
 {
     /**
      * @param  list<Timer>  $timers
+     * @param  list<string>  $images  Image URLs for this step, in display order.
      */
     public function __construct(
         public string $description,
         public ?string $section = null,
         public array $timers = [],
+        public array $images = [],
     ) {}
 
-    /** @return array{description: string, section: ?string, timers: list<array{name: ?string, seconds: ?int}>} */
+    /** @return array{description: string, section: ?string, timers: list<array{name: ?string, seconds: ?int}>, images: list<string>} */
     public function toArray(): array
     {
         return [
             'description' => $this->description,
             'section' => $this->section,
             'timers' => array_map(static fn (Timer $timer): array => $timer->toArray(), $this->timers),
+            'images' => $this->images,
         ];
     }
 }

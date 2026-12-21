@@ -109,10 +109,16 @@ final readonly class RecipeDraft
                 );
             }
 
+            $stepImages = array_values(array_filter(array_map(
+                static fn (mixed $image): ?string => self::stringOrNull($image),
+                is_array($step['images'] ?? null) ? $step['images'] : [],
+            )));
+
             $steps[] = new Step(
                 description: (string) ($step['description'] ?? ''),
                 section: self::stringOrNull($step['section'] ?? null),
                 timers: $stepTimers,
+                images: $stepImages,
             );
         }
 

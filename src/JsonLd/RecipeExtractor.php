@@ -228,7 +228,61 @@ final class RecipeExtractor
             default => '',
         };
 
-        return trim($text) === '' ? null : new Step(description: trim($text), section: $section);
+        if (trim($text) === '') {
+            return null;
+        }
+
+        return new Step(
+            description: trim($text),
+            section: $section,
+            images: $this->images([
+                $value['image'] ?? null,
+                $value['imageObject'] ?? null,
+            ]),
+        );
+    }
+
+    /**
+     * Collect every image URL a step declares (`image` and `imageObject`, either
+     * a plain URL, an ImageObject or a list of both).
+     *
+     * @return list<string>
+     */
+    private function images(mixed $value): array
+    {
+        $urls = [];
+
+        $collect = static function (mixed $item) use (&$collect, &$urls): void {
+            if (is_string($item)) {
+                if (filter_var($item, FILTER_VALIDATE_URL) !== false) {
+                    $urls[] = $item;
+                }
+
+                return;
+            }
+
+            if (! is_array($item)) {
+                return;
+            }
+
+            foreach (['url', 'contentUrl'] as $key) {
+                if (is_string($item[$key] ?? null) && filter_var($item[$key], FILTER_VALIDATE_URL) !== false) {
+                    $urls[] = $item[$key];
+                }
+            }
+
+            foreach ($item as $child) {
+                if (is_string($child) || is_array($child)) {
+                    $collect($child);
+                }
+            }
+        };
+
+        foreach (is_array($value) ? $value : [$value] as $item) {
+            $collect($item);
+        }
+
+        return array_values(array_unique($urls));
     }
 
     private function author(mixed $author): ?string

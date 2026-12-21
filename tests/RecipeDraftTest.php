@@ -105,4 +105,18 @@ final class RecipeDraftTest extends TestCase
         $this->assertNull($draft->ingredients[0]->quantity);
         $this->assertNull($draft->ingredients[0]->unit);
     }
+
+    public function test_step_images_survive_the_array_round_trip(): void
+    {
+        $draft = RecipeDraft::fromArray([
+            'name' => 'Soup',
+            'steps' => [[
+                'description' => 'Boil',
+                'images' => ['https://example.test/a.jpg', 'https://example.test/b.jpg'],
+            ]],
+        ]);
+
+        $this->assertSame(['https://example.test/a.jpg', 'https://example.test/b.jpg'], $draft->steps[0]->images);
+        $this->assertSame(['https://example.test/a.jpg', 'https://example.test/b.jpg'], RecipeDraft::fromArray($draft->toArray())->steps[0]->images);
+    }
 }
