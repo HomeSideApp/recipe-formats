@@ -85,7 +85,8 @@ $draft->yieldText;  // '4 servings' — the phrase is kept verbatim
 ```
 
 Publishers disagree about everything, so instructions are accepted as one block
-of text, a list of strings, `HowToStep` objects, or sections nested in
+of text, a list of strings, `HowToStep` objects (each step also collects
+its `image` / `imageObject` URLs into `Step::$images`), or sections nested in
 `HowToSection` (the section name is copied onto each step). Anything unreadable
 becomes a warning code instead of an exception, so an import never dies on one
 bad field.
@@ -140,7 +141,7 @@ $draft->toArray(); // the same plain shape, typed
 | --- | --- |
 | `RecipeDraft` | properties `name`, `description`, `servings`, `yieldText`, `prepSeconds`, `cookSeconds`, `totalSeconds`, `difficulty`, `cuisine`, `locale`, `author`, `sourceUrl`, `imageUrl`, `collectionPath`, `tags`, `suitableForDiet`, `sections`, `ingredients`, `steps`, `cookware`, `timers`, `notes`, `warnings`; `fromArray(array): self`, `toArray(): array`, `floatOrNull(mixed): ?float`, `intOrNull(mixed): ?int`, `stringOrNull(mixed): ?string` |
 | `Ingredient` | `name`, `quantity`, `quantityText`, `unit`, `preparation`, `optional`; `toArray()` |
-| `Step` | `description`, `section`, `timers`; `toArray()` |
+| `Step` | `description`, `section`, `timers`, `images` (one or more image URLs, in display order); `toArray()` |
 | `Cookware` | `name`, `quantity`, `unit`; `toArray()` |
 | `Timer` | `name`, `seconds`; `toArray()` |
 | `Cooklang\Extractor` | `extract(string $content): RecipeDraft`; `WARNING_INVALID_PREP_TIME`, `WARNING_INVALID_COOK_TIME` |
